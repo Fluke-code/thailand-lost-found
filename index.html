@@ -243,5 +243,5 @@ if(!save()){x.status=previous;toast('ไม่สามารถบันทึ�
 closeModal();render();toast(x.status==='returned'?'บันทึกสถานะคืนเจ้าของแล้ว':'เปลี่ยนกลับเป็นกำลังติดตามแล้ว');
 }
 function deleteItem(id){if(!confirm('ต้องการลบประกาศนี้จากเบราว์เซอร์ใช่หรือไม่?'))return;items=items.filter(x=>x.id!==id);save();closeModal();render();toast('ลบประกาศเรียบร้อยแล้ว')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});document.getElementById('heroQuery').addEventListener('keydown',e=>{if(e.key==='Enter')searchHero()});setupFilters();render();initGeo();if(window.lucide?.createIcons)window.lucide.createIcons();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});document.getElementById('heroQuery').addEventListener('keydown',e=>{if(e.key==='Enter')searchHero()});setupFilters();render();initGeo();document.addEventListener('DOMContentLoaded',()=>{if(window.lucide?.createIcons)window.lucide.createIcons();});
 </script></body></html>
