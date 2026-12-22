@@ -108,6 +108,87 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
 .section{padding-top:42px}.panel{padding:16px}.filter-grid,.location-grid,.cards,.guide,.form-grid{grid-template-columns:1fr}.category-list{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.cat{flex:none}
 .listing-top{align-items:flex-start}.tabs{width:100%}.tabs button{padding:9px 12px}.card-pic{height:184px}.footer-inner{flex-direction:column;align-items:flex-start}.modal-head,.modal-body{padding:16px}
 }
+
+/* Responsive layout refinement: balanced sizing across desktop, tablet and mobile */
+.btn.red{background:#a94d55;border-color:#a94d55}
+.btn.red:hover{background:#873d45;border-color:#873d45}
+.wrap{width:min(1200px,calc(100% - 48px))}
+.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:clamp(28px,5vw,64px)}
+.hero-main{min-width:0}
+.hero-aside{min-width:0}
+.panel{min-width:0}
+.filter-grid{grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr))}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.card{height:100%}
+.card-pic{height:clamp(160px,17vw,205px)}
+.card-content{min-width:0}
+.card h3,.card p,.meta{overflow-wrap:anywhere}
+@media(max-width:1100px){
+  .nav{gap:18px}
+  .nav-links{gap:16px}
+  .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(290px,.95fr);gap:28px}
+  .hero-aside{padding:24px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:780px){
+  .wrap{width:calc(100% - 36px)}
+  .nav{height:68px}
+  .nav-links{display:none}
+  .hero{padding:44px 0 48px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .hero h1{font-size:clamp(34px,6.5vw,48px)}
+  .hero-aside{max-width:none}
+  .section{padding-top:46px}
+  .guide{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 28px)}
+  body{font-size:14px}
+  .nav{height:64px}
+  .brand{gap:9px}
+  .brand-words strong{font-size:13px}
+  .brand-words small{font-size:9px}
+  .mark{width:38px;height:38px}
+  .nav-cta{min-height:40px;padding:7px 10px;font-size:12px}
+  .hero{padding:34px 0 38px}
+  .hero h1{font-size:clamp(30px,8.4vw,38px);letter-spacing:-.7px}
+  .hero h1 span{font-size:.62em}
+  .hero-main>p{font-size:14px}
+  .searchbox{gap:8px;padding:7px}
+  .searchbox input{font-size:13px}
+  .hero-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .hero-buttons .btn{min-width:0;padding:9px 7px;font-size:12px}
+  .hero-aside{padding:19px}
+  .section{padding-top:36px}
+  .section h2{font-size:23px}
+  .sub{font-size:13px}
+  .panel{padding:14px}
+  .filter-grid,.location-grid,.cards,.guide,.form-grid{grid-template-columns:minmax(0,1fr)}
+  .field input,.field select,.field textarea{min-height:46px;font-size:14px}
+  .category-list{flex-wrap:nowrap;overflow-x:auto}
+  .cat{flex:none}
+  .listing-top{gap:10px}
+  .tabs{width:100%}
+  .tabs button{padding:9px 11px;font-size:12px}
+  .card-pic{height:190px}
+  .card-content{padding:16px}
+  .guide{gap:16px}
+  .guide>div{padding-top:15px}
+  .footer{margin-top:34px;padding:26px 0}
+  .footer-inner{align-items:flex-start}
+  .modal{max-height:92vh}
+  .modal-head,.modal-body{padding:15px}
+  .detail-pic{height:190px}
+}
+@media(max-width:360px){
+  .wrap{width:calc(100% - 22px)}
+  .brand-words small{display:none}
+  .hero h1{font-size:29px}
+  .hero-buttons .btn{font-size:11px}
+  .tabs button{padding:8px 9px}
+}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style></head><body><header class="top" id="top"><div class="wrap nav"><a class="brand" href="#top" aria-label="กลับไปด้านบน"><span class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3C9.5 3 5 7.6 5 14c0 6.1 11 15 11 15s11-8.9 11-15C27 7.6 22.5 3 16 3Z" stroke="currentColor" stroke-width="2.2"/><circle cx="15" cy="13" r="4.8" stroke="currentColor" stroke-width="2.2"/><path d="m18.5 16.5 4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="brand-words"><strong>แจ้งของหายทั่วประเทศ</strong><small>ศูนย์รวมประกาศของหายและของที่พบ</small></span></a><nav class="nav-links" aria-label="เมนูหลัก"><a href="#explore">ค้นหาประกาศ</a><a href="#how">วิธีใช้งาน</a></nav><button class="btn nav-cta" onclick="openForm('lost')"><i data-lucide="plus" aria-hidden="true"></i> ลงประกาศ</button></div></header>
 <section class="hero" aria-labelledby="heroTitle"><div class="wrap hero-grid"><div class="hero-main"><span class="eyebrow"><i data-lucide="map-pin" aria-hidden="true"></i> แจ้งประกาศได้จากทุกจังหวัด</span><h1 id="heroTitle">แจ้งของหายทั่วประเทศ<span>ค้นหาของหายและของที่พบในที่เดียว</span></h1><p>ศูนย์รวมประกาศสำหรับผู้ทำสิ่งของหายและผู้พบสิ่งของ ค้นหาตามชื่อสิ่งของ หมวดหมู่ และพื้นที่ได้อย่างละเอียด</p><div class="searchbox" role="search"><i data-lucide="search" aria-hidden="true"></i><input id="heroQuery" type="search" placeholder="ค้นหาโทรศัพท์ กระเป๋า กุญแจ หรือสิ่งของอื่น" aria-label="ค้นหาสิ่งของ"><button class="btn" onclick="searchHero()">ค้นหาประกาศ</button></div><div class="hero-buttons"><button class="btn red" onclick="openForm('lost')"><i data-lucide="package-search" aria-hidden="true"></i> แจ้งของหาย</button><button class="btn found" onclick="openForm('found')"><i data-lucide="package-check" aria-hidden="true"></i> แจ้งของที่พบ</button></div><p class="hero-disclaimer"><i data-lucide="info" aria-hidden="true"></i> ระบบต้นแบบ: ประกาศที่เพิ่มจะบันทึกเฉพาะในเบราว์เซอร์เครื่องนี้</p></div><aside class="hero-aside" aria-label="วิธีค้นหาสิ่งของ"><div class="aside-heading"><span class="aside-mark"><i data-lucide="scan-search" aria-hidden="true"></i></span><div><small>ค้นหาได้ตามข้อมูลที่จำได้</small><strong>ค้นหาสิ่งของอย่างเป็นขั้นตอน</strong></div></div><div class="aside-feature"><i data-lucide="search" aria-hidden="true"></i><div><b>ค้นหาจากชื่อหรือหมวดหมู่</b><span>เช่น โทรศัพท์ กระเป๋า กุญแจ หรือเอกสาร</span></div></div><div class="aside-feature"><i data-lucide="map-pinned" aria-hidden="true"></i><div><b>เลือกพื้นที่ที่ต้องการ</b><span>ค้นได้ถึงระดับจังหวัด อำเภอ ตำบล และหมู่ที่</span></div></div><div class="aside-feature"><i data-lucide="image" aria-hidden="true"></i><div><b>ดูรูปภาพและรายละเอียด</b><span>ตรวจสอบจุดสังเกตก่อนติดต่อผู้ลงประกาศ</span></div></div><a class="aside-link" href="#explore">ไปยังรายการประกาศ <i data-lucide="arrow-right" aria-hidden="true"></i></a></aside></div></section>
